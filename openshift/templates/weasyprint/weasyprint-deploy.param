@@ -4,6 +4,7 @@
 # Template File: ../openshift/templates/weasyprint/weasyprint-deploy.yaml
 #=========================================================
 NAME=weasyprint
+RESOURCE_ALLOWLIST='{"prefixes":["http://edivorce-django:8080/divorce/static/css/","http://edivorce-django:8080/divorce/static/fonts/","http://edivorce-django:8080/api/documents/"]}'
 APP_NAME=eDivorce
 SOURCE_IMAGE_NAME=weasyprint
 IMAGE_NAMESPACE=ed44ad-tools

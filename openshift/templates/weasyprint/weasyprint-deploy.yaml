@@ -57,6 +57,9 @@ objects:
               ports:
                 - containerPort: 5001
                   protocol: TCP
+              env:
+                - name: RESOURCE_ALLOWLIST
+                  value: "${RESOURCE_ALLOWLIST}"
               readinessProbe:
                 timeoutSeconds: 3
                 initialDelaySeconds: 3
@@ -78,6 +81,9 @@ objects:
                   cpu: "${CPU_LIMIT}"
                   memory: "${MEMORY_LIMIT}"
 parameters:
+  - name: RESOURCE_ALLOWLIST
+    description: Allowed URL prefixes for resources fetched by WeasyPrint.
+    required: true
   - name: NAME
     displayName: Name
     description:

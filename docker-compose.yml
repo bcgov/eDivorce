@@ -25,7 +25,7 @@ services:
   weasyprint:
     container_name: edivorce-weasyprint
     hostname: weasyprint
-    image: aquavitae/weasyprint
+    image: ghcr.io/bcgov/weasyprint:70.0.0
     ports:
       - "5005:5001"
     restart: unless-stopped
