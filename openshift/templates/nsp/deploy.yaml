@@ -54,7 +54,6 @@ objects:
       policyTypes:
         - Ingress
 
-  # Blocks all outbound traffic from the weasyprint pods only.
   - kind: NetworkPolicy
     apiVersion: networking.k8s.io/v1
     metadata:
@@ -63,10 +62,30 @@ objects:
     spec:
       podSelector:
         matchLabels:
+          app: eDivorce
           name: weasyprint
       policyTypes:
         - Egress
-      egress: []
+      egress:
+        # Fetch stylesheets, fonts, and document images from Django.
+        - to:
+            - podSelector:
+                matchLabels:
+                  app: eDivorce
+                  name: edivorce-django
+          ports:
+            - protocol: TCP
+              port: 8080
+        # Resolve service names via DNS.
+        - to:
+            - namespaceSelector:
+                matchLabels:
+                  kubernetes.io/metadata.name: openshift-dns
+          ports:
+            - protocol: UDP
+              port: 5353
+            - protocol: TCP
+              port: 5353
 
 parameters:
   - name: NAMESPACE_NAME
