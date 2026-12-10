@@ -48,7 +48,7 @@ class EFilingSubmission(EFilingHubCallerBase):
             data = {}
 
         response = requests.post(url, headers=headers, data=data, files=files)
-        logging.debug('EFH - Get API %d %s', response.status_code, response.text)
+        logger.debug('EFH - Get API %d', response.status_code)
 
         if response.status_code == 401:
             # not authorized .. try refreshing token
@@ -56,7 +56,7 @@ class EFilingSubmission(EFilingHubCallerBase):
                 headers = self._set_headers(headers, bceid_guid, transaction_id)
 
                 response = requests.post(url, headers=headers, data=data, files=files)
-                logging.debug('EFH - Get API Retry %d %s', response.status_code, response.text)
+                logger.debug('EFH - Get API Retry %d', response.status_code)
 
         return response
 
@@ -79,7 +79,6 @@ class EFilingSubmission(EFilingHubCallerBase):
             raise PermissionDenied()
 
         url = f'{self.api_base_url}/submission/documents'
-        print('DEBUG: ' + url)
         try:
             response = self._get_api(url, bceid_guid, headers={},
                                      transaction_id=transaction_id, files=files)
@@ -101,9 +100,7 @@ class EFilingSubmission(EFilingHubCallerBase):
                 }
                 package_data = self.packaging.format_package(request, responses, documents)
                 url = f"{self.api_base_url}/submission/{response['submissionId']}/generateUrl"
-                print('DEBUG: ' + url)
                 data = json.dumps(package_data)
-                print('DEBUG: ' + data)
                 response = self._get_api(url, bceid_guid, headers=headers,
                                          transaction_id=transaction_id, data=data)
 
@@ -123,7 +120,7 @@ class EFilingSubmission(EFilingHubCallerBase):
                 return None, f"{response['error']} - {response['message']}"
 
         if response.status_code == 401:
-            print(response.headers.get('WWW-Authenticate', ''))
+            logger.warning('EFH - Submission authentication failed: HTTP 401')
             return None, '401 - Authentication Failed'
 
         return None, f'{response.status_code} - {response.text}'

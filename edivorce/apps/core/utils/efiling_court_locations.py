@@ -27,14 +27,14 @@ class EFilingCourtLocations(EFilingHubCallerBase):
 
         headers = self._set_headers(headers)
         response = requests.get(url, headers=headers)
-        logging.debug('EFH - Get Locations %d %s', response.status_code, response.text)
+        logger.debug('EFH - Get Locations %d', response.status_code)
 
         if response.status_code == 401:
             # not authorized .. try refreshing token
             if self._refresh_token():
                 headers = self._set_headers(headers)
                 response = requests.get(url, headers=headers)
-                logging.debug('EFH - Get Locations Retry %d %s', response.status_code, response.text)
+                logger.debug('EFH - Get Locations Retry %d', response.status_code)
 
         return response
 
@@ -44,7 +44,6 @@ class EFilingCourtLocations(EFilingHubCallerBase):
             return cache.get('courts')
 
         url = f'{self.api_base_url}/courts?courtLevel=S'
-        print('DEBUG: ' + url)
 
         if settings.EFILING_HUB_ENABLED:
             response = self._get_api(url, headers={})
@@ -71,14 +70,13 @@ class EFilingCourtLocations(EFilingHubCallerBase):
             return locations
 
         if response.status_code == 401:
-            if hasattr(response, 'headers'):
-                print(response.headers.get('WWW-Authenticate', ''))
+            logger.warning('EFH - Court locations authentication failed: HTTP 401')
             return {
                 "Authentication error calling court locations API": {},
                 "Vancouver": {"address_1": "API Error", "postal": "APIERR", "location_id": "6011"}
             }
 
-        print(str(response.status_code) + " - " + response.text)
+        logger.error('EFH - Court locations request failed: HTTP %d', response.status_code)
         return {
             "Error calling court locations API": {},
             "Vancouver": {"address_1": "API Error", "postal": "APIERR", "location_id": "6011"}
