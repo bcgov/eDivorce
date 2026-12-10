@@ -10,7 +10,6 @@ class EDivorceKeycloakBackend(OIDCAuthenticationBackend):
             return False
 
         verified = super(EDivorceKeycloakBackend, self).verify_claims(claims)
-        print(claims)
 
         return verified
 

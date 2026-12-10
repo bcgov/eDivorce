@@ -80,6 +80,14 @@ detects changes by timestamp difference).  The file is collected into the
 
 See: `openshift/README.md`
 
+OpenShift settings require HTTPS for session and CSRF cookies. Local development
+settings keep HTTP support. After deployment, verify both cookies have `Secure`
+and test sign-in and a CSRF-protected request without recording cookie values.
+
+Login and eFiling logs must not include OIDC claims, submission payloads, response
+bodies, or authentication headers. Keep diagnostic logs limited to operation
+names and HTTP status codes.
+
 ## Data persistence
 
 For local development a SQLite database will be used.  For OpenShift deployments data will be stored in a PostgreSQL database, with data files residing on a persistent volume.
