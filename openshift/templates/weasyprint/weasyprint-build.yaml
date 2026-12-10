@@ -37,14 +37,14 @@ parameters:
     displayName: Source Image Registry
     description: The name of the Source Image Registry.
     required: false
-    value: artifacts.developer.gov.bc.ca/docker-remote/
+    value: ghcr.io/
   - name: SOURCE_IMAGE_NAME
     displayName: Source Image Name
     description: The name of the source image.
     required: true
-    value: aquavitae/weasyprint
+    value: bcgov/weasyprint
   - name: SOURCE_IMAGE_TAG
     displayName: Source Image Tag
     description: The tag of the source image.
     required: true
-    value: "latest"
+    value: "70.0.0"
